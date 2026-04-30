@@ -16,6 +16,7 @@ DB_NAME = "pos_enterprise.db"
 def get_lan_ip():
     try:
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
         s.connect(("8.8.8.8", 80))
         return s.getsockname()[0]
     except: return "127.0.0.1"
@@ -459,7 +460,7 @@ class Views:
 # ------------------------------------------------------------------
 # CONTROLADOR
 # ------------------------------------------------------------------
-class POSHandler(http.server.SimpleHTTPRequestHandler):
+class handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, fmt, *args): pass
 
     def _get(self, p, k, d=''): return p.get(k, [d])[0]
@@ -572,11 +573,11 @@ class POSHandler(http.server.SimpleHTTPRequestHandler):
 # ------------------------------------------------------------------
 # INICIO
 # ------------------------------------------------------------------
-if __name__ == "__main__":
-    Database.init_schema()
-    socketserver.TCPServer.allow_reuse_address = True
-    lan = get_lan_ip()
-    with socketserver.TCPServer(("0.0.0.0", PORT), POSHandler) as httpd:
+'''if __name__ == "__main__":
+     Database.init_schema()
+     socketserver.TCPServer.allow_reuse_address = True
+     lan = get_lan_ip()
+    with socketserver.TCPServer(("0.0.0.0", PORT), handler) as httpd:
         print("="*50)
         print("✅ POS Enterprise v10.0 | Cobro 100% Garantizado")
         print("🌐 Local: http://localhost:"+str(PORT))
@@ -585,3 +586,4 @@ if __name__ == "__main__":
         print("="*50)
         try: httpd.serve_forever()
         except KeyboardInterrupt: print("\n🛑 Apagando..."); sys.exit(0)
+'''
